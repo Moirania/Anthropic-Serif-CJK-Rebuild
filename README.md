@@ -20,6 +20,29 @@
 
 ---
 
+## 相关资源与权利边界
+
+社区里有第三方仓库提供 Anthropic 字体的可变与静态实例，例如 [matthieuhuguet/anthropic-fonts](https://github.com/matthieuhuguet/anthropic-fonts)。此处仅作事实说明，便于读者分辨，不构成推荐或链接背书：
+
+| 项目 | 该第三方仓库 | 本工程所需的基座 |
+| --- | --- | --- |
+| 内容 | AnthropicSans / AnthropicSerif / AnthropicMono 的可变 woff2，以及由可变字体导出的 300–800 字重静态 TTF（含 Romans 与 Italics） | `Anthropic Serif Web Text Regular` 单一份静态 TTF |
+| 用途 | 网页 `@font-face` 与跨机器取用 | 提供 720 个西文原始轮廓与 19 个 GSUB / 2 个 GPOS 特性，供本工程追加字形 |
+| 关系 | 与本工程流水线无关；Sans、Mono、Italic 及多字重实例都不是本工程的输入 | 唯一必需的专有输入 |
+
+该仓库 README 自述为 `personal use only`、`not my IP`，并明确「权利归 Anthropic」「若 Anthropic 要求下架即可联系」。**公开可见不等于可再分发**；在衍生仓库里标注版权归属、来源与免责，也无法代替权利人的授权。因此本仓库：
+
+- **不收录、不镜像、不转存**该仓库的任何字体文件，一个字节都不放；
+- **不依赖**它，构建脚本与校验脚本均不读取其中任何路径；
+- 不在 Release 附件、样张或 `assets/` 中嵌入其字体轮廓；
+- 不对其可用性、授权状态或后续存续作任何判断。
+
+需要基座时，请走正当路径：从 Anthropic 官方提供的渠道取得你有权使用的副本，放到本地 `inputs/`，由 `.gitignore` 排除；脚本只读取、不上传。若日后 Anthropic 给出明确的可再分发字体许可，或改用开源衬线基座（Noto Serif、Source Serif、EB Garamond 等），收录范围可重新评估——届时应以许可文本而非第三方镜像为依据。
+
+上一节提到的 `fonts/SerifCJKExtension-Standard.ttf` 是本工程自行构建的衍生产物，与上述第三方文件无关；它的风险说明见 [docs/COMPLIANCE.md](docs/COMPLIANCE.md)。贡献时请勿在 Issue 或 PR 中上传任何上游字体或第三方镜像文件，红线见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
 ## 这套字体做了什么
 
 原西文字体只有 628 个码位、720 个字形，中文、假名、韩文、希腊文、西里尔文全部缺失，中英混排时中文会退化为缺字方框。本工程在**不改动任何西文字形、不改动原有 OpenType 排版特性、不改动原有字形编号顺序**的前提下追加字形：
