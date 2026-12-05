@@ -56,6 +56,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib.tables import O_S_2f_2 as os2_ranges
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from add_rare_cjk import add_rare_cjk_glyphs
 from fontTools.varLib.instancer import instantiateVariableFont
 
 
@@ -424,6 +425,13 @@ def main():
     pin_names, pin_map = add_pinyin_caron_glyphs(base, used, glyf, hmtx)
     all_new += pin_names
     all_cps.update(pin_map)
+
+    # Rare CJK Extension B code points absent from the Noto Serif CJK
+    # SC source (currently U+2A00B). Outlines come from the bundled
+    # OFL manifest so a source-only rebuild reproduces them offline.
+    rare_names, rare_map = add_rare_cjk_glyphs(base, used, glyf, hmtx)
+    all_new += rare_names
+    all_cps.update(rare_map)
 
     if not all_new:
         sys.exit("no glyphs produced")

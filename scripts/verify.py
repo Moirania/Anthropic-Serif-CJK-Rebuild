@@ -8,15 +8,15 @@ import sys
 from fontTools.ttLib import TTFont
 
 EXPECTED = {
-    "cjk":          (31728, 31595),
-    "cjk-bold":     (31728, 31595),
-    "multilingual": (33901, 33768),
-    "full":         (47096, 46963),
+    "cjk":          (31729, 31596),
+    "cjk-bold":     (31729, 31596),
+    "multilingual": (33902, 33769),
+    "full":         (47097, 46964),
 }
 
 SAMPLES = {
     "Latin":   [0x0041, 0xFB01, 0x00E9],
-    "CJK":     [0x4E00, 0x4E2D, 0x9FA5, 0x2000B, 0x3002, 0xFF0C],
+    "CJK":     [0x4E00, 0x4E2D, 0x9FA5, 0x2000B, 0x2A00B, 0x3002, 0xFF0C],
     "LGC":     [0x0180, 0x03B1, 0x1F00, 0x0416, 0xA640, 0x20AC],
     "Kana":    [0x3042, 0x30A2, 0x31F0, 0x3190],
     "Hangul":  [0xAC00, 0xD7A3, 0x1100, 0x3131, 0xA960, 0xD7B0],

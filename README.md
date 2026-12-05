@@ -1,6 +1,6 @@
 # Anthropic Serif CJK Rebuild
 
-[![Binaries](https://img.shields.io/badge/Font%20binaries-1%20standard%20TTF-A62E26)](docs/COMPLIANCE.md) [![Updated](https://img.shields.io/badge/Updated-2026--11--24-222118)](FONTLOG.txt) [![Presets](https://img.shields.io/badge/Build%20presets-4-222118)](docs/BUILD.md) [![Max glyphs](https://img.shields.io/badge/Max%20glyphs-47096-222118)](docs/CHARACTER-SET.md) [![UPM](https://img.shields.io/badge/UPM-2000-222118)](docs/BUILD.md) [![Outlines](https://img.shields.io/badge/Outlines-SIL%20OFL%201.1-222118)](OFL.txt) [![Upstream](https://img.shields.io/badge/Upstream-BYOSF-746F64)](docs/COMPLIANCE.md)
+[![Binaries](https://img.shields.io/badge/Font%20binaries-1%20standard%20TTF-A62E26)](docs/COMPLIANCE.md) [![Updated](https://img.shields.io/badge/Updated-2026--11--24-222118)](FONTLOG.txt) [![Presets](https://img.shields.io/badge/Build%20presets-4-222118)](docs/BUILD.md) [![Max glyphs](https://img.shields.io/badge/Max%20glyphs-47097-222118)](docs/CHARACTER-SET.md) [![UPM](https://img.shields.io/badge/UPM-2000-222118)](docs/BUILD.md) [![Outlines](https://img.shields.io/badge/Outlines-SIL%20OFL%201.1-222118)](OFL.txt) [![Upstream](https://img.shields.io/badge/Upstream-BYOSF-746F64)](docs/COMPLIANCE.md)
 
 从源码**重新制作**一套多文种衬线字体的完整工程，最近整理于 **2026-11-24**。主体仍是**方法、参数与可复现流程**：你自备一份合法取得的上游西文字体与两个 SIL OFL 字族，运行脚本即可在本机生成成品。构建出的字体默认使用全新的内部家族名 `Serif CJK Extension`，不含上游品牌字样。
 
@@ -10,7 +10,7 @@
 
 ## 先读这一节：字体文件只有一份，为什么
 
-自 **2026-11-24** 起，本仓库按维护者决定收录**唯一一份**字体：[`fonts/SerifCJKExtension-Standard.ttf`](fonts/SerifCJKExtension-Standard.ttf)。它是 `cjk` 预设本地构建的**正式版**，31,728 字形 / 31,595 码位、2000 UPM，720 个西文轮廓与 19 个 GSUB / 2 个 GPOS 特性保持原样。四项规整度验收中，未改动的 `cjk` 原版被判定为正式版，实测与根因见 [docs/L3.md](docs/L3.md)。
+自 **2026-11-24** 起，本仓库按维护者决定收录**唯一一份**字体：[`fonts/SerifCJKExtension-Standard.ttf`](fonts/SerifCJKExtension-Standard.ttf)。它是 `cjk` 预设本地构建的**正式版**，31,729 字形 / 31,596 码位、2000 UPM，720 个西文轮廓与 19 个 GSUB / 2 个 GPOS 特性保持原样。四项规整度验收中，未改动的 `cjk` 原版被判定为正式版，实测与根因见 [docs/L3.md](docs/L3.md)。
 
 **必须说清的风险**：这份文件含有上游 Anthropic Serif Web Text Regular 的全部 720 个西文轮廓。该字体是 Anthropic, PBC 的专有品牌字体，官方未公开字体授权；把它放进公开仓库属于对专有轮廓的公开再分发，**权利状态不清晰**。改写 `name` 表只是命名措施，不是许可。本仓库不对这份文件给出任何授权结论，也不代表权利人授予许可；下载、镜像或商用前请自行核实上游权利。完整论证见 [docs/COMPLIANCE.md](docs/COMPLIANCE.md)。
 
@@ -37,10 +37,10 @@
 
 | 预设 | 中文轮廓 | 追加码位 | 字形 | 可用码位 | 适用 |
 | --- | --- | --- | --- | --- | --- |
-| `cjk` | Noto Serif CJK SC Medium | 31,004 | 31,728 | 31,595 | 只要中文，体积最小 |
-| `cjk-bold` | Noto Serif CJK SC Bold | 31,004 | 31,728 | 31,595 | 觉得中文偏细偏淡 |
-| `multilingual` | Medium | 33,177 | 33,901 | 33,768 | 中英希俄、IPA、polytonic 希腊 |
-| `full` | Medium | 46,372 | 47,096 | 46,963 | 再加假名、韩文与 CJK 符号 |
+| `cjk` | Noto Serif CJK SC Medium | 31,005 | 31,729 | 31,596 | 只要中文，体积最小 |
+| `cjk-bold` | Noto Serif CJK SC Bold | 31,005 | 31,729 | 31,596 | 觉得中文偏细偏淡 |
+| `multilingual` | Medium | 33,178 | 33,902 | 33,769 | 中英希俄、IPA、polytonic 希腊 |
+| `full` | Medium | 46,373 | 47,097 | 46,964 | 再加假名、韩文与 CJK 符号 |
 
 `cjk` 与 `cjk-bold` 的码位完全一致，只有中文轮廓字重不同。实测同一段文字墨色从 21,178 px 增至 28,082 px（+32.6%），中文「中」竖干从 54.5 px 增至 70.7 px，而西文 `H` 竖干 61.4 px 纹丝不动。七档字重的实测表见 [docs/BUILD.md](docs/BUILD.md)。
 
@@ -163,6 +163,10 @@ body {
 
 </details>
 
+
+**稀有姓氏补字**：U+2A00B 𪀋（nià）已按 SIL OFL 1.1 补入。
+
+![U+2A00B 补字前后](assets/specimens/rare-cjk-2A00B-specimen.png)
 ---
 
 ## 实验性：L3 笔画骨架后处理（未通过四项规整度验收）
@@ -213,6 +217,7 @@ python3 scripts/experimental/l3_pipeline.py merge --tags p55
 .
 ├── scripts/
 │   ├── build_cjk.py          构建脚本，四档预设
+│   ├── add_rare_cjk.py       稀有扩展区汉字注入（U+2A00B 等）
 │   ├── make_woff2.py         TTF 转 WOFF2
 │   ├── verify.py             产物结构与字符覆盖校验
 │   ├── verify_norm.py        四项规整度验收（正式门槛）
@@ -220,8 +225,9 @@ python3 scripts/experimental/l3_pipeline.py merge --tags p55
 │       └── l3_pipeline.py    实验 L3：fetch / build / audit / merge
 ├── docs/                     合规、L3、构建、字符集、使用五篇文档
 ├── assets/
-│   ├── specimens/           13 张样张图（含 REV.3 六图）
-│   └── reports/             L3 审计报告与四项规整度报告
+│   ├── specimens/           15 张样张图（含 REV.3 六图、拼音修复与 U+2A00B 对照）
+│   ├── reports/             L3 审计报告与四项规整度报告
+│   └── rare-cjk-glyphs.json U+2A00B 轮廓数据与来源授权
 ├── fonts/
 │   └── SerifCJKExtension-Standard.ttf   唯一收录的字体二进制
 ├── inputs/                   本地放上游字体，被 .gitignore 排除

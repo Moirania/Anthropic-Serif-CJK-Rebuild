@@ -200,6 +200,46 @@ Version 1.501 pinyin caron fix (2026-12-05)
 - Glyph counts rise by four: 31,724 -> 31,728, 33,897 -> 33,901,
   47,092 -> 47,096. Code point counts are unchanged.
 
+
+Version 1.502 rare surname glyph U+2A00B (2026-12-06)
+------------------------------------------------
+
+- Reported: the character 𪀋 (nià), a Lisu surname used by a clan in
+  Heyao village, Yongsheng County, Lijiang, Yunnan, is encoded at
+  U+2A00B (CJK Unified Ideographs Extension B) and in GB 18030-2022,
+  but older systems and many fonts omit it, causing failures when
+  registering identity documents or online accounts.
+- Confirmed missing in all five published builds, in every weight of
+  the Noto Serif CJK SC source, and in all 2,198 fonts installed on the
+  build machine. Root cause: the build only appends code points present
+  in the CJK source's own cmap, and Source Han Serif covers just
+  2,306 characters across Extensions B through I.
+- Added one glyph, rare2A00B, derived from Hanazono Mincho B
+  (HanaMinB.ttf, version 20170904, Debian package
+  fonts-hanazono_20170904-2.1_all.deb). Debian's copyright states a
+  dual licence, "Hanazono-Font-License or Open-Font-License"; the SIL
+  Open Font License 1.1 path is used so this outline shares the same
+  licence as the other added outlines.
+  Copyright (c) 2011, GlyphWiki Project (kamichi@fonts.jp).
+  The source's Reserved Font Names are not used in the output.
+- Scaled from 1024 to 2000 UPM (x1.953125) with a -16 unit vertical
+  shift. Final bbox (230, -164, 1871, 1683) matches the optical centre
+  and full-width 2000 em of the Source Han Serif Medium CJK glyphs
+  (e.g. U+4E2D 中 bbox (202, -164, 1874, 1682)). 8 contours, 118 points.
+- The outline is stored in assets/rare-cjk-glyphs.json so a source-only
+  rebuild reproduces it offline; scripts/add_rare_cjk.py can inject it
+  into an already-built font. build_cjk.py now calls this step for
+  every preset. Only one glyph id is appended; all original glyph ids
+  and all GSUB (19) / GPOS (2) lookups are unchanged.
+- Counts rise by one: cjk / cjk-bold / Standard 31,728 -> 31,729
+  glyphs, 31,595 -> 31,596 code points; multilingual 33,901 -> 33,902,
+  33,768 -> 33,769; full 47,096 -> 47,097, 46,963 -> 46,964.
+  Extension B-I coverage 2,306 -> 2,307; Chinese code points
+  31,004 -> 31,005. Extension B as a whole is still not fully covered.
+- Added assets/specimens/rare-cjk-2A00B-specimen.png (before / after,
+  shared baseline with 中 文 A) and updated COMPLIANCE.md, LICENSE,
+  CHARACTER-SET.md, CITATION.cff and README.md.
+
 Known limitations
 -----------------
 

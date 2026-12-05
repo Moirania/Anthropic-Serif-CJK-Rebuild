@@ -86,6 +86,29 @@ legal status.
     renames the family to "Serif CJK Extension" by default, so that no
     upstream brand name is carried into the derivative's naming.
 
+
+--------------------------------------------------------------------
+3. Rare CJK Extension B outlines - SIL OFL 1.1 (added 2026-12-06)
+--------------------------------------------------------------------
+
+    One glyph, U+2A00B 𪀋 (nià), is derived from Hanazono Mincho B
+    (HanaMinB.ttf), version 20170904, distributed in the Debian package
+    fonts-hanazono_20170904-2.1_all.deb.
+
+    Copyright (c) 2011, GlyphWiki Project (kamichi@fonts.jp).
+
+    Debian's copyright file records a dual licence: "Hanazono-Font-License
+    or Open-Font-License". This build uses the SIL Open Font License 1.1
+    path, the same licence as the Noto-derived outlines in section 2.
+    The full OFL text is in OFL.txt and the copyright line is written into
+    the font's name table (IDs 0 and 13).
+
+    Reserved Font Names of the source are "Hanazono Font", "HanaMinA",
+    "HanaMinB", "花園フォント", "花園明朝A" and "花園明朝B". None of
+    these appear in this font's family, subfamily, full or PostScript name.
+    The scaled outline data is kept in assets/rare-cjk-glyphs.json with
+    its source and copyright recorded in the file itself.
+
 --------------------------------------------------------------------
 3. Trademarks
 --------------------------------------------------------------------

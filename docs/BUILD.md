@@ -192,9 +192,9 @@ expectations:
 
 | Preset | Glyphs | Code points | Non-BMP | Highest |
 | --- | --- | --- | --- | --- |
-| `cjk`, `cjk-bold` | 31,728 | 31,595 | 2,306 | U+3106C |
-| `multilingual` | 33,901 | 33,768 | 2,394 | U+3106C |
-| `full` | 47,096 | 46,963 | 2,619 | U+3106C |
+| `cjk`, `cjk-bold` | 31,729 | 31,596 | 2,307 | U+3106C |
+| `multilingual` | 33,902 | 33,769 | 2,394 | U+3106C |
+| `full` | 47,097 | 46,964 | 2,620 | U+3106C |
 
 All four retain 19 GSUB features, 2 GPOS features and four cmap subtables
 including format 12. Render

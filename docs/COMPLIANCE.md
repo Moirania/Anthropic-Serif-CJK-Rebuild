@@ -55,6 +55,31 @@ characters come from the same Noto Serif CJK SC family, whose five regional
 faces share identical cmap coverage. The `cjk-bold` preset is not a new
 source either; it points the same family at its Bold TTC.
 
+
+## 2a. The rare Extension B glyph and its licence
+
+U+2A00B 𪀋 (nià) is not covered by Noto Serif CJK SC / Source Han Serif,
+so it is supplied by one extra OFL source: Hanazono Mincho B
+(HanaMinB.ttf, version 20170904), from the Debian package
+`fonts-hanazono_20170904-2.1_all.deb`.
+
+Debian's `copyright` file states a dual licence, "Hanazono-Font-License or
+Open-Font-License". **This project takes the SIL Open Font License 1.1
+path**, matching the licence of the other added outlines. Copyright
+(c) 2011, GlyphWiki Project (kamichi@fonts.jp). The OFL text is in
+[../OFL.txt](../OFL.txt), the copyright line is written into `name` IDs 0
+and 13, and the change is recorded in [../FONTLOG.txt](../FONTLOG.txt).
+
+The source's Reserved Font Names ("Hanazono Font", "HanaMinA",
+"HanaMinB", "花園フォント", "花園明朝A", "花園明朝B") are not used in any
+output font name. The scaled outline lives in
+[../assets/rare-cjk-glyphs.json](../assets/rare-cjk-glyphs.json) so a
+source-only rebuild reproduces the glyph offline.
+
+This is a single-glyph supplement, not a full Extension B coverage. The
+remaining Extension B characters are still absent; adding all 42,720 would
+more than double the font and mix glyphs of uneven quality.
+
 ## 3. SIL OFL 1.1 obligations for the added outlines
 
 Noto Serif CJK SC is copyright (c) 2014-2022 Adobe and other contributors.

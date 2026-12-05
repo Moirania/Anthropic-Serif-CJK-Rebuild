@@ -8,10 +8,10 @@ points the Latin base already covered.
 
 | Preset | Added | Glyphs | Code points | Non-BMP |
 | --- | --- | --- | --- | --- |
-| `cjk` | 31,004 | 31,728 | 31,595 | 2,306 |
-| `cjk-bold` | 31,004 | 31,728 | 31,595 | 2,306 |
-| `multilingual` | 33,177 | 33,901 | 33,768 | 2,394 |
-| `full` | 46,372 | 47,096 | 46,963 | 2,619 |
+| `cjk` | 31,005 | 31,729 | 31,596 | 2,307 |
+| `cjk-bold` | 31,005 | 31,729 | 31,596 | 2,307 |
+| `multilingual` | 33,178 | 33,902 | 33,769 | 2,394 |
+| `full` | 46,373 | 47,097 | 46,964 | 2,620 |
 
 `cjk` and `cjk-bold` have **byte-identical cmap dictionaries**; only the
 outline instances differ. See [BUILD.md](BUILD.md) for the weight table.
@@ -27,7 +27,7 @@ All four original cmap subtables are preserved untouched, and a fifth
 | --- | --- | --- |
 | CJK Unified Ideographs, basic block | 20,971 | Noto Serif CJK SC |
 | CJK Extension A | 6,582 | Noto Serif CJK SC |
-| CJK Extensions B-I plus compatibility supplement | 2,306 | Noto Serif CJK SC |
+| CJK Extensions B-I plus compatibility supplement | 2,307 | Noto Serif CJK SC |
 | CJK compatibility ideographs (BMP) | 366 | Noto Serif CJK SC |
 | CJK punctuation, radicals, bopomofo, strokes, forms | 779 | Noto Serif CJK SC |
 | Hangul Syllables | 11,172 | Noto Serif CJK SC |
@@ -162,3 +162,23 @@ for cp in (0x4E00, 0x2000B, 0x3042, 0x30A2, 0xAC00, 0xD7A3, 0x1100,
            0x320E, 0x337F, 0x2160, 0x1F200, 0x03B1, 0x0416, 0xFB01):
     print("U+%05X" % cp, cm.get(cp, "MISSING"))
 ```
+
+
+## U+2A00B 𪀋 (nià) - rare surname character
+
+| Item | Value |
+| --- | --- |
+| Code point | U+2A00B, CJK Unified Ideographs Extension B |
+| Reading | nià |
+| Use | A Lisu clan surname in Heyao village, Yongsheng County, Lijiang, Yunnan; the clan associates it with "bird" |
+| Standards | Unicode and GB 18030-2022; older font libraries often omit it |
+| Glyph name | `rare2A00B` |
+| Source | Hanazono Mincho B (20170904), GlyphWiki Project, SIL OFL 1.1 |
+| Metrics | 2000 UPM, advance 2000 (full-width 1em), bbox (230, -164, 1871, 1683) |
+| Contours | 8, 118 points |
+
+This is the only Extension B character added on top of the 2,306 characters
+that come from Noto Serif CJK SC. Extensions B through I are not fully
+covered. To add further rare characters, extend
+`assets/rare-cjk-glyphs.json` and re-run `scripts/add_rare_cjk.py`.
+
