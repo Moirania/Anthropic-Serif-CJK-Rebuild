@@ -53,6 +53,7 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.ttLib.tables import O_S_2f_2 as os2_ranges
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -209,6 +210,40 @@ def add_lgc_glyphs(base, used, glyf, hmtx, lgc, scale, todo):
         if (i + 1) % 1000 == 0:
             print("  LGC converted %d / %d" % (i + 1, len(todo)))
     return new_names, new_cps, failed
+
+
+# The upstream Latin base maps these four LOWERCASE code points to the
+# CAPITAL glyphs uni01CD / uni01CF / uni01D1 / uni01D3. Because the build
+# normally skips every code point already present in the upstream cmap, the
+# mistake would otherwise be inherited. Rebuild the four lowercase caron
+# letters from the upstream's own components so they match its lowercase
+# style exactly. 01D0 uses the dotless i so the caron does not collide
+# with the dot.
+PINYIN_CARON_FIX = (
+    (0x01CE, "a",        "acaron",  562),
+    (0x01D0, "dotlessi", "icaron",  310),
+    (0x01D2, "o",        "ocaron",  573),
+    (0x01D4, "u",        "ucaron",  624),
+)
+
+
+def add_pinyin_caron_glyphs(base, used, glyf, hmtx):
+    """Append four composite glyphs built from the base font's components."""
+    names, mapping = [], {}
+    for cp, component, name, dx in PINYIN_CARON_FIX:
+        if name in used:
+            name = "pinyin%X" % cp
+        pen = TTGlyphPen(glyf)
+        pen.addComponent(component, (1, 0, 0, 1, 0, 0))
+        pen.addComponent("uni030C", (1, 0, 0, 1, dx, 0))
+        g = pen.glyph()
+        g.recalcBounds(glyf)
+        glyf.glyphs[name] = g
+        hmtx.metrics[name] = (hmtx[component][0], hmtx[component][1])
+        used.add(name)
+        names.append(name)
+        mapping[cp] = name
+    return names, mapping
 
 
 PRESETS = {
@@ -384,6 +419,12 @@ def main():
         all_new += names
         all_cps.update(mapping)
 
+    # Always repair the four pinyin lowercase caron letters, for every
+    # preset and even when no LGC source is used.
+    pin_names, pin_map = add_pinyin_caron_glyphs(base, used, glyf, hmtx)
+    all_new += pin_names
+    all_cps.update(pin_map)
+
     if not all_new:
         sys.exit("no glyphs produced")
     print("total new glyphs: %d" % len(all_new))
@@ -417,8 +458,17 @@ def main():
     os2 = base["OS/2"]
     os2.usFirstCharIndex = min(full)
     os2.usLastCharIndex = 0xFFFF
-    for i in range(1, 5):
-        setattr(os2, "usUnicodeRange%d" % i, 0xFFFFFFFF)
+    # Recompute the declared Unicode ranges from the real cmap. Leaving the
+    # upstream Latin font's bits in place made the font advertise only
+    # Western + Mathematical Operators ranges, so systems classified it as
+    # a math-symbol font instead of a Chinese / multilingual one.
+    _bits = os2_ranges.intersectUnicodeRanges(sorted(full))
+    for i, base_bit in enumerate((0, 32, 64, 96), 1):
+        word = 0
+        for b in _bits:
+            if base_bit <= b < base_bit + 32:
+                word |= 1 << (b - base_bit)
+        setattr(os2, "ulUnicodeRange%d" % i, word)
 
     xmin = ymin = 10 ** 9
     xmax = ymax = -10 ** 9

@@ -8,10 +8,10 @@ import sys
 from fontTools.ttLib import TTFont
 
 EXPECTED = {
-    "cjk":          (31724, 31595),
-    "cjk-bold":     (31724, 31595),
-    "multilingual": (33897, 33768),
-    "full":         (47092, 46963),
+    "cjk":          (31728, 31595),
+    "cjk-bold":     (31728, 31595),
+    "multilingual": (33901, 33768),
+    "full":         (47096, 46963),
 }
 
 SAMPLES = {

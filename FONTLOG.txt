@@ -176,6 +176,30 @@ Version 1.500 repository reorganisation and production TTF
   describe the real scope. Releases: v1.4.0-l3 is marked experimental;
   v1.4.1-norm-audit remains the latest production statement.
 
+
+Version 1.501 pinyin caron fix (2026-12-05)
+---------------------------------------
+
+- Reported: U+01CE ǎ, U+01D0 ǐ, U+01D2 ǒ and U+01D4 ǔ rendered as the
+  CAPITAL forms Ǎ Ǐ Ǒ Ǔ in pinyin input panels.
+- Root cause: the upstream Latin base maps all four lowercase code points
+  to the capital glyphs uni01CD / uni01CF / uni01D1 / uni01D3. The build
+  skips code points already present in the upstream cmap, so the wrong
+  mappings were inherited by every preset. U+011B ě and U+01DA ǚ were
+  unaffected because they come from different sources.
+- Fix: four composite glyphs (a / dotlessi / o / u + uni030C) are appended
+  to every build using the base font's OWN components, so the lowercase
+  style matches exactly. Capital code points are left untouched. Only four
+  glyph ids are added; all 720 original ids and all GSUB / GPOS lookups
+  remain valid.
+- Also fixed: OS/2 ulUnicodeRange1..4 were inherited from the upstream
+  Western font and declared Latin plus Mathematical Operators but no
+  Bopomofo / CJK / Kana / Hangul ranges. The build script had written
+  usUnicodeRange1..4, an attribute fontTools ignores. Ranges are now
+  recomputed from the real cmap with fontTools' OS/2 range table.
+- Glyph counts rise by four: 31,724 -> 31,728, 33,897 -> 33,901,
+  47,092 -> 47,096. Code point counts are unchanged.
+
 Known limitations
 -----------------
 

@@ -9,10 +9,10 @@ steps and [COMPLIANCE.md](COMPLIANCE.md) before sharing the result.
 
 | Preset | TTF | WOFF2 | Glyphs |
 | --- | --- | --- | --- |
-| `cjk` | ~15.3 MB | ~6.9 MB | 31,724 |
-| `cjk-bold` | ~15.3 MB | ~7.2 MB | 31,724 |
-| `multilingual` | ~15.6 MB | ~7.0 MB | 33,897 |
-| `full` | ~23.6 MB | ~8.4 MB | 47,092 |
+| `cjk` | ~15.3 MB | ~6.9 MB | 31,728 |
+| `cjk-bold` | ~15.3 MB | ~7.2 MB | 31,728 |
+| `multilingual` | ~15.6 MB | ~7.0 MB | 33,901 |
+| `full` | ~23.6 MB | ~8.4 MB | 47,096 |
 
 Default naming: `SerifCJKExtension-CJK.ttf`,
 `SerifCJKExtension-CJK-Bold.ttf`,

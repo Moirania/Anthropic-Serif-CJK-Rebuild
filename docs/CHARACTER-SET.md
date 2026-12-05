@@ -8,10 +8,10 @@ points the Latin base already covered.
 
 | Preset | Added | Glyphs | Code points | Non-BMP |
 | --- | --- | --- | --- | --- |
-| `cjk` | 31,004 | 31,724 | 31,595 | 2,306 |
-| `cjk-bold` | 31,004 | 31,724 | 31,595 | 2,306 |
-| `multilingual` | 33,177 | 33,897 | 33,768 | 2,394 |
-| `full` | 46,372 | 47,092 | 46,963 | 2,619 |
+| `cjk` | 31,004 | 31,728 | 31,595 | 2,306 |
+| `cjk-bold` | 31,004 | 31,728 | 31,595 | 2,306 |
+| `multilingual` | 33,177 | 33,901 | 33,768 | 2,394 |
+| `full` | 46,372 | 47,096 | 46,963 | 2,619 |
 
 `cjk` and `cjk-bold` have **byte-identical cmap dictionaries**; only the
 outline instances differ. See [BUILD.md](BUILD.md) for the weight table.
